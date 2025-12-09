@@ -1,0 +1,67 @@
+[
+  {
+    "id": 1,
+    "status": true,
+    "thumbnails": [
+      "img/remera1.png"
+    ],
+    "title": "Remera negra",
+    "description": "Remera de algodón",
+    "code": "REM001",
+    "price": 15000,
+    "stock": 10,
+    "category": "ropa"
+  },
+  {
+    "id": 2,
+    "status": true,
+    "thumbnails": [
+      "img/remera1.png"
+    ],
+    "title": "Remera Nike blanca",
+    "description": "Remera Nike blanca de algodon",
+    "code": "REM002",
+    "price": 25000,
+    "stock": 8,
+    "category": "ropa"
+  },
+  {
+    "id": 3,
+    "status": true,
+    "thumbnails": [
+      "img/pantalon.png"
+    ],
+    "title": "Pantalon deportivo",
+    "description": "Pantalon deportivo largo negro",
+    "code": "PANT001",
+    "price": 35000,
+    "stock": 6,
+    "category": "ropa"
+  },
+  {
+    "id": 4,
+    "status": true,
+    "thumbnails": [
+      "img/pantalon.png"
+    ],
+    "title": "Short de bano",
+    "description": "Short de bano para el verano",
+    "code": "PANT002",
+    "price": 20000,
+    "stock": 10,
+    "category": "ropa"
+  },
+  {
+    "id": 5,
+    "status": true,
+    "thumbnails": [
+      "img/MUSCULOSA.png"
+    ],
+    "title": "Musculosa",
+    "description": "musculosa para el verano",
+    "code": "REM004",
+    "price": 22000,
+    "stock": 7,
+    "category": "ropa"
+  }
+]
