@@ -1,0 +1,67 @@
+<div class="nav">
+  <div class="brand">
+    <span> Realtime</span>
+    <span class="badge">Socket.IO</span>
+  </div>
+  <div class="actions">
+    <a class="btn" href="/">Volver Home</a>
+  </div>
+</div>
+
+<h1 class="h1">Productos en tiempo real</h1>
+
+
+<div class="grid">
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title">Lista</div>
+      <span class="badge" id="countBadge">—</span>
+    </div>
+    <div class="card-body">
+      <ul class="list" id="productsList">
+        {{#each products}}
+          <li class="item">
+            <div class="item-left">
+              <div class="item-top">
+                <span class="kbd">#{{this.id}}</span>
+                <b>{{this.title}}</b>
+                <span class="price">${{this.price}}</span>
+              </div>
+              <div class="small">Stock: {{this.stock}} • Cat: {{this.category}}</div>
+            </div>
+
+            <button data-id="{{this.id}}" class="btn btn-danger btnDelete">Eliminar</button>
+          </li>
+        {{/each}}
+      </ul>
+
+      <div id="err" class="alert"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="card-title">Agregar producto</div>
+      <span class="badge">WebSocket</span>
+    </div>
+
+    <div class="card-body">
+      <form id="addForm" class="form">
+        <input class="input" name="title" placeholder="Nombre producto" required />
+        <input class="input" name="descripcion" placeholder="descripcion" required />
+        <input class="input" name="code" placeholder="Codigo producto" required />
+
+        <div class="row">
+          <input class="input" name="price" type="number" placeholder="precio" required />
+          <input class="input" name="stock" type="number" placeholder="stock" required />
+        </div>
+
+        <input class="input" name="category" placeholder="categoria" required />
+        <button class="btn btn-primary" type="submit">Crear</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/realtime.js"></script>

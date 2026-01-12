@@ -13,19 +13,6 @@
     "category": "ropa"
   },
   {
-    "id": 2,
-    "status": true,
-    "thumbnails": [
-      "img/remera1.png"
-    ],
-    "title": "Remera Nike blanca",
-    "description": "Remera Nike blanca de algodon",
-    "code": "REM002",
-    "price": 25000,
-    "stock": 8,
-    "category": "ropa"
-  },
-  {
     "id": 3,
     "status": true,
     "thumbnails": [
@@ -63,5 +50,16 @@
     "price": 22000,
     "stock": 7,
     "category": "ropa"
+  },
+  {
+    "id": 6,
+    "status": true,
+    "thumbnails": [],
+    "title": "zapatillas nike",
+    "description": "zapatillas ideal para correr",
+    "code": "3",
+    "price": 80000,
+    "stock": 3,
+    "category": "zapatillas"
   }
 ]

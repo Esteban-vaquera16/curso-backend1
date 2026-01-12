@@ -66,6 +66,9 @@ router.post("/", async (req, res) => {
     });
 
     res.status(201).json(newProduct);
+    const io = req.app.get("io");
+    if (io) io.emit("products:update", await productManager.getAll());
+
   } catch (error) {
     console.error("Error al crear producto:", error);
     res.status(500).json({ error: "Error interno del servidor" });
@@ -100,6 +103,9 @@ router.delete("/:pid", async (req, res) => {
     }
 
     res.json({ message: "Producto eliminado correctamente" });
+    const io = req.app.get("io");
+    if (io) io.emit("products:update", await productManager.getAll());
+
   } catch (error) {
     console.error("Error al eliminar producto:", error);
     res.status(500).json({ error: "Error interno del servidor" });
