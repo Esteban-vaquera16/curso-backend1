@@ -22,17 +22,19 @@ function render(products) {
     <li class="item">
       <div class="item-left">
         <div class="item-top">
-          <span class="kbd">#${p.id}</span>
+          <span class="kbd">#${p._id}</span>
+          <button data-id="${p._id}" class="btn btn-danger btnDelete">Eliminar</button>
           <b>${p.title}</b>
           <span class="price">$${p.price}</span>
         </div>
         <div class="small">Stock: ${p.stock} • Cat: ${p.category}</div>
       </div>
 
-      <button data-id="${p.id}" class="btn btn-danger btnDelete">Eliminar</button>
+      <button data-id="${p._id}" class="btn btn-danger btnDelete">Eliminar</button>
     </li>
   `).join("");
 }
+
 
 socket.on("products:update", (products) => {
   clearError();
@@ -46,6 +48,7 @@ addForm.addEventListener("submit", (e) => {
   e.preventDefault();
   const fd = new FormData(addForm);
   const payload = Object.fromEntries(fd.entries());
+  console.log("payload =>", payload);
   socket.emit("product:add", payload);
   addForm.reset();
 });

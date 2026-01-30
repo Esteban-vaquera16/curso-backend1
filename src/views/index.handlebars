@@ -1,0 +1,58 @@
+<h1 class="h1">Productos</h1>
+
+<ul class="list">
+  {{#each products}}
+    <li class="item">
+      <div class="item-left">
+        <div class="item-top">
+          <span class="kbd">#{{this._id}}</span>
+          <b>{{this.title}}</b>
+          <span class="price">${{this.price}}</span>
+        </div>
+        <div class="small">Stock: {{this.stock}} • Cat: {{this.category}}</div>
+      </div>
+
+      <div style="display:flex; gap:8px;">
+        <a class="btn" href="/products/{{this._id}}">Ver</a>
+        <button class="btn btn-primary addToCart" data-pid="{{this._id}}" data-title="{{this.title}}">
+          Agregar
+        </button>
+      </div>
+    </li>
+  {{/each}}
+</ul>
+
+<div style="display:flex; gap:10px; margin-top:14px; align-items:center;">
+  {{#if prevLink}} <a class="btn" href="{{prevLink}}">⬅ Prev</a> {{/if}}
+  <span class="badge">Page {{page}} / {{totalPages}}</span>
+  {{#if nextLink}} <a class="btn" href="{{nextLink}}">Next ➡</a> {{/if}}
+</div>
+
+<script src="/js/products.js"></script>
+
+
+<script>
+  async function ensureCartId(){
+    let cid = localStorage.getItem("cartId");
+    if (!cid){
+      const res = await fetch("/api/carts", { method:"POST" });
+      const cart = await res.json();
+      cid = cart._id;
+      localStorage.setItem("cartId", cid);
+    }
+    return cid;
+  }
+
+  document.addEventListener("click", async (e) => {
+    const btn = e.target.closest(".addToCart");
+    if (!btn) return;
+    const cid = await ensureCartId();
+    const pid = btn.dataset.pid;
+    await fetch(`/api/carts/${cid}/products/${pid}`, {
+      method:"POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({ quantity: 1 })
+    });
+    alert("Agregado ✅ (carrito: " + cid + ")");
+  });
+</script>

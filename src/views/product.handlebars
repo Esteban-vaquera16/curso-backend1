@@ -1,0 +1,26 @@
+<h1>{{product.title}}</h1>
+<p>{{product.description}}</p>
+<p><b>Precio:</b> ${{product.price}}</p>
+<p><b>Categoría:</b> {{product.category}}</p>
+<p><b>Stock:</b> {{product.stock}}</p>
+
+<button id="add">Agregar al carrito</button>
+<a href="/products">Volver</a>
+
+<script>
+  async function ensureCartId(){
+    let cid = localStorage.getItem("cartId");
+    if (!cid){
+      const res = await fetch("/api/carts", { method:"POST" });
+      const cart = await res.json();
+      cid = cart._id;
+      localStorage.setItem("cartId", cid);
+    }
+    return cid;
+  }
+  document.getElementById("add").addEventListener("click", async () => {
+    const cid = await ensureCartId();
+    await fetch(`/api/carts/${cid}/products/{{product._id}}`, { method:"POST" });
+    alert("Agregado ✅");
+  });
+</script>

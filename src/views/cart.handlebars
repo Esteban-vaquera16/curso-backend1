@@ -1,0 +1,43 @@
+<h1 class="h1">Mi carrito</h1>
+<p class="p-muted">Carrito: <span class="kbd">{{cart._id}}</span></p>
+
+<div class="card">
+  <div class="card-head">
+    <div class="card-title">Productos</div>
+    <button class="btn btn-danger" id="emptyCartBtn" data-cid="{{cart._id}}">Vaciar carrito</button>
+  </div>
+
+  <div class="card-body">
+    {{#if cart.products.length}}
+      <ul class="list">
+        {{#each cart.products}}
+          <li class="item">
+            <div class="item-left">
+              <div class="item-top">
+                <b>{{this.product.title}}</b>
+                <span class="price">${{this.product.price}}</span>
+              </div>
+              <div class="small">
+                Cantidad: {{this.quantity}} • Cat: {{this.product.category}}
+              </div>
+            </div>
+
+            <button
+              class="btn btn-danger removeFromCart"
+              data-cid="{{../cart._id}}"
+              data-pid="{{this.product._id}}"
+              data-title="{{this.product.title}}"
+            >
+              Quitar
+            </button>
+          </li>
+        {{/each}}
+      </ul>
+    {{else}}
+      <p class="p-muted">Tu carrito está vacío.</p>
+      <a class="btn btn-primary" href="/products">Ir a productos</a>
+    {{/if}}
+  </div>
+</div>
+
+<script src="/js/cart.js"></script>

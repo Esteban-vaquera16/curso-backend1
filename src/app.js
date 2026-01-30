@@ -1,61 +1,54 @@
-// src/app.js
+require("dotenv").config();
 const express = require("express");
 const path = require("path");
 const http = require("http");
 const { Server } = require("socket.io");
 const { engine } = require("express-handlebars");
 
+const { connectDB } = require("./config/db");
+const Product = require("./models/Product");
+
 const productsRouter = require("./routes/products.router");
 const cartsRouter = require("./routes/carts.router");
 const viewsRouter = require("./routes/views.router");
 
-const ProductManager = require("./managers/ProductManagers");
-
 const app = express();
-const PORT = 8080;
+const PORT = process.env.PORT || 8080;
 
 // Middlewares
 app.use(express.json());
-app.use(express.urlencoded({ extended: true })); 
-app.use(express.static(path.join(__dirname, "public"))); // /js/realtime.js
+app.use(express.urlencoded({ extended: true }));
+app.use(express.static(path.join(__dirname, "public")));
 
 // Handlebars
 app.engine("handlebars", engine());
 app.set("view engine", "handlebars");
 app.set("views", path.join(__dirname, "views"));
 
-// Rutas API 
+// API
 app.use("/api/products", productsRouter);
 app.use("/api/carts", cartsRouter);
 
-// Rutas de VISTAS 
+// Vistas
 app.use("/", viewsRouter);
 
+//Socket.IO
 const httpServer = http.createServer(app);
 const io = new Server(httpServer);
-
-// Guardamos io en app para poder emitir desde endpoints HTTP 
 app.set("io", io);
 
-// ProductManager para sockets
-const productsPath = path.join(__dirname, "data", "products.json");
-const productManager = new ProductManager(productsPath);
-
 io.on("connection", async (socket) => {
-
-  const products = await productManager.getAll();
-  socket.emit("products:update", products);
-
+  // lista inicial
+  socket.emit("products:update", await Product.find().lean());
 
   socket.on("product:add", async (payload) => {
     try {
       const { title, description, code, price, stock, category } = payload || {};
-
       if (!title || !description || !code || price == null || stock == null || !category) {
         return socket.emit("product:error", "Faltan campos obligatorios");
       }
 
-      await productManager.add({
+      await Product.create({
         title,
         description,
         code,
@@ -66,20 +59,19 @@ io.on("connection", async (socket) => {
         thumbnails: [],
       });
 
-      io.emit("products:update", await productManager.getAll());
+      io.emit("products:update", await Product.find().lean());
     } catch (err) {
       console.error(err);
-      socket.emit("product:error", "Error al crear producto");
+      socket.emit("product:error", err?.message || "Error al crear producto");
     }
   });
 
-  // Eliminar producto en websocket
   socket.on("product:delete", async (pid) => {
     try {
-      const ok = await productManager.delete(pid);
-      if (!ok) return socket.emit("product:error", "Producto no encontrado");
+      const deleted = await Product.findByIdAndDelete(pid);
+      if (!deleted) return socket.emit("product:error", "Producto no encontrado");
 
-      io.emit("products:update", await productManager.getAll());
+      io.emit("products:update", await Product.find().lean());
     } catch (err) {
       console.error(err);
       socket.emit("product:error", "Error al eliminar producto");
@@ -87,6 +79,11 @@ io.on("connection", async (socket) => {
   });
 });
 
-httpServer.listen(PORT, () => {
-  console.log(`Servidor escuchando en http://localhost:${PORT}`);
-});
+// Arranque 
+connectDB(process.env.MONGO_URL)
+  .then(() => {
+    httpServer.listen(PORT, () => console.log(`Servidor en http://localhost:${PORT}`));
+  })
+  .catch((e) => {
+    console.error("Error Mongo:", e.message);
+  });
